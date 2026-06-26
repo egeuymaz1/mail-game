@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+/* ---- Fonts ---- */
+@font-face {
+  font-family: "OpenRunde";
+  src: url("/fonts/OpenRunde-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "OpenRunde";
+  src: url("/fonts/OpenRunde-Medium.woff2") format("woff2");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+}
+
+@theme {
+  --font-sans: "OpenRunde", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+html {
+  font-family: "OpenRunde", system-ui, sans-serif;
+  background: #0a0c0f;
+  overscroll-behavior: none;
+}
+
+/* ---- Inbox: Lost — diegetic 1:1 Gmail clone, laptop-screen feel ---- */
+:root {
+  --gm-bg: #f6f8fc;
+  --gm-surface: #ffffff;
+  --gm-surface-2: #f1f3f4;
+  --gm-hover: #f5f6f8;
+  --gm-line: #e3e6ea;
+  --gm-line-2: #cdd2d8;
+  --gm-ink: #202124;
+  --gm-ink-dim: #5f6368;
+  --gm-red: #ea4335;
+  --gm-blue: #1a73e8;
+  --gm-green: #1e8e3e;
+  --gm-amber: #f9ab00;
+  --gm-unread: #ffffff;
+  --gm-read: #f2f3f5;
+  --gm-sel: #fce8e6;
+  color-scheme: light;
+}
+
+html.gm-lock,
+html.gm-lock body,
+html.gm-lock #app {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  background: #0a0c0f;
+}
+
+.gm-sans { font-family: "OpenRunde", system-ui, sans-serif; }
+.gm-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* the laptop screen wrapper (subtle reflection + vignette + flicker) */
+.gm-root {
+  position: relative;
+  background: var(--gm-bg);
+  color: var(--gm-ink);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "OpenRunde", system-ui, sans-serif;
+}
+/* glass reflection sweep + edge vignette, very subtle, non-interactive */
+.gm-screen::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 60; pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.06) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+.gm-screen::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 61; pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(0,0,0,0.10), inset 0 0 30px rgba(0,0,0,0.05);
+  animation: gm-flicker 6s steps(60) infinite;
+}
+@keyframes gm-flicker {
+  0%, 97%, 100% { opacity: 1; }
+  98% { opacity: 0.965; }
+  99% { opacity: 0.985; }
+}
+
+.gm-press { transition: transform 80ms cubic-bezier(0.2,0.7,0.3,1), background-color 80ms ease, box-shadow 80ms ease; }
+.gm-press:active:not(:disabled) { transform: scale(0.98); }
+
+.gm-pill { border-radius: 999px; }
+.gm-card { background: var(--gm-surface); border: 1px solid var(--gm-line); border-radius: 16px; }
+
+.gm-scroll { scrollbar-width: thin; }
+.gm-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.gm-scroll::-webkit-scrollbar-thumb { background: var(--gm-line-2); border-radius: 999px; }
+.gm-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* search-result highlight inside body */
+.gm-hit { background: rgba(249,171,0,0.4); border-radius: 2px; padding: 0 1px; }
+
+/* IT lockout banner */
+.gm-it {
+  background: linear-gradient(90deg, #fdeceb, #fff);
+  border: 1px solid #f4b8b3;
+}
+.gm-it-bar { background: #f4c7c3; }
+.gm-it-bar > span { background: var(--gm-red); display:block; height:100%; }
+
+@keyframes gm-in { 0% { transform: translateY(6px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+.gm-in { animation: gm-in 140ms cubic-bezier(0.2,0.8,0.2,1) both; }
+@keyframes gm-slide { 0% { transform: translateX(14px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+.gm-slide { animation: gm-slide 160ms cubic-bezier(0.2,0.8,0.2,1) both; }
+@keyframes gm-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.gm-pop { animation: gm-pop 200ms cubic-bezier(0.2,0.9,0.2,1) both; }
+@keyframes gm-drop { 0% { transform: translateY(-12px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+.gm-drop { animation: gm-drop 200ms cubic-bezier(0.2,0.9,0.2,1) both; }
+@keyframes gm-toast { 0% { transform: translateY(8px); opacity: 0; } 12% { transform: translateY(0); opacity: 1; } 86% { opacity: 1; } 100% { opacity: 0; } }
+.gm-toast { animation: gm-toast 2400ms ease both; }
+@keyframes gm-flash { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+.gm-flash { animation: gm-flash 700ms steps(2,end) infinite; }
+@keyframes gm-boot { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 1; } }
+.gm-boot { animation: gm-boot 900ms ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-in, .gm-slide, .gm-pop, .gm-drop, .gm-toast, .gm-flash, .gm-boot { animation: none; }
+  .gm-screen::after { animation: none; }
+  .gm-press:active:not(:disabled) { transform: none; }
+}
+
+/* Rich diegetic attachment previews for Inbox: Lost. */
+.gm-evidence-art {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--ev) 18%, #ffffff), #ffffff 48%),
+    repeating-linear-gradient(0deg, rgba(32,33,36,0.06) 0 1px, transparent 1px 8px);
+}
+.gm-evidence-art::before,
+.gm-evidence-art::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid color-mix(in srgb, var(--ev) 42%, transparent);
+  transform: rotate(-3deg);
+}
+.gm-evidence-art::after {
+  inset: 36px 28px;
+  border-style: dashed;
+  transform: rotate(4deg);
+  opacity: 0.65;
+}
+.gm-evidence-art[data-kind="image"] {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--ev) 28%, #ffffff), transparent 55%),
+    radial-gradient(circle at 28% 34%, rgba(255,255,255,0.95) 0 12px, transparent 13px),
+    linear-gradient(160deg, #dbeafe 0 45%, #7dd3fc 46% 58%, #134e4a 59% 100%);
+}
+.gm-evidence-art[data-kind="map"] {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(0,0,0,0.05) 1px, transparent 1px),
+    color-mix(in srgb, var(--ev) 14%, #ffffff);
+  background-size: 26px 26px;
+}
+.gm-evidence-art[data-kind="chat"] {
+  background:
+    radial-gradient(circle at 32% 35%, #ffffff 0 18px, transparent 19px),
+    radial-gradient(circle at 68% 62%, color-mix(in srgb, var(--ev) 32%, #ffffff) 0 22px, transparent 23px),
+    #f8fafc;
+}
+.gm-evidence-art[data-kind="log"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(15,23,42,0.08) 0 1px, transparent 1px 13px),
+    #f8fafc;
+}
+
+.gm-mail-action {
+  border: 1px solid var(--gm-line-2);
+  border-radius: 999px;
+  background: var(--gm-surface);
+  color: var(--gm-blue);
+}
+.gm-mail-action:hover {
+  background: var(--gm-hover);
+}
+
+.gm-dark-mail {
+  --gm-bg: #101215;
+  --gm-surface: #171a1f;
+  --gm-surface-2: #20242b;
+  --gm-hover: #252b33;
+  --gm-line: #2e343d;
+  --gm-line-2: #48515e;
+  --gm-ink: #e8edf2;
+  --gm-ink-dim: #9aa5b1;
+  --gm-red: #ff6b6b;
+  --gm-blue: #79a8ff;
+  --gm-green: #67d49b;
+  --gm-amber: #ffd166;
+  --gm-unread: #171a1f;
+  --gm-read: #12151a;
+  --gm-sel: #352025;
+  color-scheme: dark;
+}
+.gm-dark-mail input,
+.gm-dark-mail textarea {
+  background: transparent;
+  color: var(--gm-ink);
+}
+.gm-dark-mail .gm-mail-action {
+  background: #20242b;
+  color: #9fc0ff;
+}
+
+/* Dynamic Font Scaling Overrides */
+.text-\[10px\] { font-size: var(--fs-10, 10px) !important; }
+.text-\[11px\] { font-size: var(--fs-11, 11px) !important; }
+.text-\[12px\] { font-size: var(--fs-12, 12px) !important; }
+.text-\[13px\] { font-size: var(--fs-13, 13px) !important; }
+.text-\[14px\] { font-size: var(--fs-14, 14px) !important; }
+.text-\[15px\] { font-size: var(--fs-15, 15px) !important; }
+.text-\[16px\] { font-size: var(--fs-16, 16px) !important; }
+.text-\[18px\] { font-size: var(--fs-18, 18px) !important; }
+.text-\[20px\] { font-size: var(--fs-20, 20px) !important; }
+.text-\[22px\] { font-size: var(--fs-22, 22px) !important; }
+.text-\[28px\] { font-size: var(--fs-28, 28px) !important; }
+
